@@ -28,7 +28,8 @@ def main() -> None:
                         capture_output=True,
                         check=True,
                     ).stdout.decode("latin1")
-                    pattern: str = rf"(?:\A|\n)([0-9a-fA-F]+)\s+refs/heads/{service['build']['args'][f'{key_prefix}_BRANCH']}\n"
+                    branch: str = re.escape(str(args[f"{key_prefix}_BRANCH"]))
+                    pattern: str = rf"(?:\A|\n)([0-9a-fA-F]+)\s+refs/heads/{branch}\n"
                     matches: list[str] = re.findall(pattern, output)
                     if len(matches) != 1:
                         raise ValueError(f"{name}'s repo doesn't have any matching branches!")
